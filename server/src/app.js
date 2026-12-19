@@ -60,12 +60,19 @@ export function createApp({ db, secret }) {
           fail(401, '账号或密码错误');
         id = u.id;
       }
-      if (ticket)
-        await conn.execute('INSERT INTO identities VALUES(?,?,?)', [
-          ticket.appid,
-          ticket.openid,
-          id,
-        ]);
+      if (ticket) {
+        try {
+          await conn.execute('INSERT INTO identities VALUES(?,?,?)', [
+            ticket.appid,
+            ticket.openid,
+            id,
+          ]);
+        } catch (e) {
+          if (e.code === 'ER_DUP_ENTRY')
+            fail(409, '该账户或微信已绑定，请核对身份');
+          throw e;
+        }
+      }
       const jti = randomUUID();
       await conn.execute(
         'INSERT INTO sessions VALUES(?,?,DATE_ADD(NOW(),INTERVAL 7 DAY))',

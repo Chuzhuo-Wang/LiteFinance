@@ -50,3 +50,16 @@ Remove-Item Env:RUN_MYSQL
 - D12–D17 [说明书、H5 与微信模拟器截图、答辩 PPT、演讲稿、问答和代码讲解](docs/delivery/)。
 
 微信项目 AppID 已配置，微信开发者工具已验证五个页面。模拟器连接电脑上的服务，手机端需设置 $env:VITE_API_BASE 为部署的 HTTPS 地址（含 /api/v1）后重新构建。服务端微信密钥只在本机配置，不提交仓库。
+
+## 微信联调补充验证
+
+在根目录运行下列命令。第一条仅用于本机安全输入小程序密钥，保留原数据库配置。成功后重启当前 Node.js 后端进程使配置生效。第二条只检查配置是否存在与格式，不输出凭据。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\server\configure-wechat.ps1
+npm.cmd --prefix server run check:wechat
+```
+
+模拟器在「我的 → 登录 / 注册 → 微信登录」进入。首次授权后两分钟内登录已有账号或注册新账号完成绑定。退出后再次微信登录，对照 H5 上同账号的账单。手机调试时在 client/.env.local 设置 VITE_API_BASE=https://实际后端域名/api/v1（不带末尾斜杠），重新构建 mp-weixin；后端必须已通过 HTTPS 部署，微信平台配置对应域名。不要将 AppSecret 放进前端。
+
+补充回归为 7 个测试文件、19 项通过，微信身份交换使用测试替身，绑定与跨端读取在 litefinance_test 上执行。模拟器已验证微信登录入口。真实微信授权及真机网络状态另行验收。

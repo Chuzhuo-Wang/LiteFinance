@@ -3,21 +3,22 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "start": "node src/start.js"
+    "start": "node src/start.js",
+    "check:wechat": "node src/check-wechat.js"
   },
   "dependencies": {
-    "express": "5",
-    "mysql2": "3",
     "bcryptjs": "3",
     "dotenv": "17",
+    "express": "5",
     "jsonwebtoken": "9",
     "multer": "2",
+    "mysql2": "3",
     "zod": "4"
   },
   "devDependencies": {
-    "vitest": "4",
-    "supertest": "7",
+    "eslint": "9",
     "prettier": "3",
-    "eslint": "9"
+    "supertest": "7",
+    "vitest": "4"
   }
 }

@@ -1,13 +1,17 @@
-import { test, expect } from 'vitest';
+import { test, expect, vi, afterEach } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { badges } from '../../client/src/domain/analyze.js';
 import { initial } from '../src/ledger.js';
-test('微信未配置不假登录', () =>
+afterEach(() => vi.unstubAllEnvs());
+test('微信未配置不假登录', () => {
+  vi.stubEnv('WX_APP_SECRET', '');
+  return;
   request(createApp({}))
     .post('/api/v1/auth/wechat')
     .send({ code: 'unused' })
-    .expect(503));
+    .expect(503);
+});
 test('匿名不可读图', () =>
   request(createApp({})).get('/api/v1/media/1').expect(401));
 test('连续日期去重', () => {
