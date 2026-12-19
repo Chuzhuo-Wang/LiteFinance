@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>轻悦生活账 · 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#f6f6f3;--ink:#202221;--panel:white;--muted:#686963;--line:#ecece7;--yellow:#ffda52;--green:#087561;--warm:#fff4ce;color:var(--ink);background:#e9e9e4;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.dark{--bg:#171818;--panel:#252626;--ink:#fafaf5;--line:#393a39;--muted:#bebeb6;--green:#70dfbe;--warm:#4a4025;background:#101110}
+button,input{font:inherit;color:inherit;border:none;background:none;padding:0}button{cursor:pointer;min-height:44px;transition:transform .15s}button:active{transform:scale(.96)}button:focus-visible{outline:3px solid #5285db}header,main,.row,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px}header,main{max-width:1190px;margin:auto;padding:0 18px}header{height:86px}header b{font-size:21px}small,.sub{color:var(--muted);font-size:12px}small{display:block;margin-top:4px}main{gap:22px;align-items:start;padding-bottom:30px}article{flex:1;min-width:0;position:relative;height:800px;background:var(--bg);border-radius:38px;overflow:hidden;box-shadow:0 12px 38px #2222;border:5px solid var(--panel)}
+section{height:100%;overflow:auto;scrollbar-width:none;padding:18px 16px 104px}nav{position:absolute;bottom:0;width:100%;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{flex:1;color:var(--muted);font-size:11px}nav svg{display:block;margin:0 auto 3px}.on{color:var(--ink);font-weight:bold}nav .on svg{fill:#ffda52;color:#242420}svg{vertical-align:middle}i,.round{display:inline-grid;place-items:center;background:var(--panel);border-radius:50%;width:44px;height:44px;flex:none;font-style:normal}i{background:var(--warm)}nav i{display:grid;margin:0 auto 2px;background:var(--yellow);color:#222;width:40px;height:40px;border-radius:17px}nav i svg{margin:0}
+h2,h3,p{margin:0}h2{font-size:22px}h3{font-size:16px}h1{font-size:34px;letter-spacing:-1px;margin:0 0 13px;overflow-wrap:anywhere}.card,.hero{background:var(--panel);padding:16px;border-radius:22px;margin-top:14px}.hero{position:relative;background:linear-gradient(115deg,#ffe784,#ffd343);color:#232416;isolation:isolate;overflow:hidden}.hero small{color:#554718}.art{position:absolute;right:-6px;top:0;width:38%;z-index:-1}.half{flex:1}.half+div{border-left:1px solid #2222;padding-left:20px}.hero b{font-size:17px}.track{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0 10px}.track div{height:100%;border-radius:9px;background:var(--yellow)}
+.list{width:100%;text-align:left;padding:12px 0;gap:11px}.list+.list{border-top:1px solid var(--line)}.list span{flex:1}.list strong{font-size:16px}.list i{width:39px;height:39px;color:#292923}.plus{color:var(--green)}.tabs{padding:4px;background:var(--line);border-radius:15px;margin:16px 0}.tabs button{flex:1;border-radius:12px}.tabs .on{background:var(--panel);box-shadow:0 2px 5px #0001}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin:18px 0}.grid i{display:grid;margin:0 auto 5px;background:var(--bg);width:48px;height:48px}.grid .on i,.cta,.accent{background:var(--yellow);color:#20211b}.pad{gap:7px}.pad button:last-child{grid-column:span 3}.pad button,.cta,input{background:var(--panel);border-radius:15px;min-height:52px;font-size:21px}.cta,.pad .accent{background:var(--yellow);color:#222;font-weight:bold}.cta,input{width:100%;font-size:15px;padding:10px}.bars{display:flex;align-items:end;height:132px;justify-content:space-around;border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 42px)}.bars div{background:var(--yellow);width:7%;border-radius:7px 7px 0 0}.ring{width:126px;height:126px;border-radius:50%;display:grid;place-items:center}.ring b{background:var(--panel);width:90px;height:90px;display:grid;place-content:center;text-align:center;border-radius:50%}
+@media(max-width:1000px){article:nth-child(3){display:none}}@media(max-width:690px){header,article+article{display:none}main{padding:0}article{height:100dvh;border:0;border-radius:0}section{padding-top:calc(14px + env(safe-area-inset-top))}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+section:has(.pad) .grid{margin:8px 0;row-gap:6px}section:has(.pad) .card{padding:10px 14px;margin-top:6px}section:has(.pad) h1{margin:0}section:has(.pad) .tabs{margin:8px 0}section:has(.pad) input{min-height:40px}.pad button{min-height:46px}section:has(.pad) .grid i{width:40px;height:40px;margin-bottom:1px} 
+.amount{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.amount b,.sheet output{font-size:clamp(24px,7vw,32px);display:block;letter-spacing:-1px}
+.shade{position:absolute;inset:0;z-index:5;background:#1116;display:flex;align-items:end}
+.sheet{background:var(--bg);border-radius:26px 26px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-height:100%;overflow:auto;animation:rise .2s ease-out}
+.sheet:before{content:"";display:block;width:36px;height:4px;background:var(--muted);opacity:.45;margin:auto;border-radius:4px}
+.sheet output{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.sheet .pad{margin-bottom:0}.sheet .pad button:last-child{grid-column:auto;grid-row:span 2}
+.sheet .pad button:nth-last-child(4){grid-row:span 2;background:var(--yellow);color:#222;font-size:16px;font-weight:bold}
+.sheet .pad button:last-child{grid-row:auto}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+</style>
+<header><b>轻悦生活账　<span class=sub>LiteFinance　/　交互原型 · 示例数据</span></b><button class=round onclick="theme()" aria-label="切换主题">◐</button></header><main><article></article><article></article><article></article></main>
+<script>
+const paths=['M3 10L12 3l9 7v10H15v-6H9v6H3Z','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M5 12h14M12 5v14','M21 12a9 9 0 1 1-9-9M16 3v5h5M12 12l8-8M16 12a4 4 0 1 1-4-4','M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21a8 7 0 0 1 16 0Z','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15h6','M3 4v5q0 5 6 2V4M6 4v17M19 21V3q-6 3-5 11h5','M5 8h14l2 13H3ZM9 10V6a3 3 0 0 1 6 0v4','M4 17V6Q4 3 8 3h8q4 0 4 3v11H4Zm0-7h16M7 17l-2 4m12-4 2 4M8 14h.1M16 14h.1','M3 7h18v13H3zM3 7l14-4v4M21 12h-6v4h6','M3 5q5-2 9 1q4-3 9-1v14q-5-2-9 1q-4-3-9-1ZM12 6v14','M2 12Q12-3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0','M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z','M15 5l-7 7 7 7','M9 5l7 7-7 7','M4 9h16v12H4zM2 6h20v4H2zM12 6v15M12 6Q3 6 7 2q3-1 5 4q2-5 5-4q4 4-5 4']
+const ic=n=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`
+const art=`<svg class=art viewBox="0 0 140 148"><circle cx="92" cy="66" r="57" fill="#ffea91"/><g stroke="#332918" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M48 79Q24 73 21 58M109 69q18-4 21-21M67 100l-6 17-12 2M89 96l12 12 11-6"/><g transform="rotate(-14 80 69)"><circle cx="85" cy="69" r="34" fill="#f69d25"/><circle cx="78" cy="69" r="34" fill="#ffcd30"/><circle cx="78" cy="69" r="28" stroke="#fff299"/><path d="M68 60v6m18-6v6M70 75q7 11 15 0" stroke-width="4"/><path d="M60 71h4m26 0h4" stroke="#fa7948" stroke-width="5"/></g></g><path fill="white" d="M36 18l3 10 10 3-10 3-3 10-3-10-10-3 10-3zm78 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>`
+const pages=['首页','统计','记账','计划','我的','账单详情','月度报告','登录','账单日历','储蓄目标'],cats=['餐饮','购物','交通','学习','娱乐','其他','生活费','兼职'],icons=[6,7,8,10,15,9,9,15],colors=['#ffdb57','#c7befc','#9adfd0','#ffb59c','#a9d4ff','#ddd'],acc=['微信','支付宝','银行卡','现金']
+let bills=[[0,1850,'食堂午餐',18],[2,300,'地铁',18],[7,20000,'兼职收入',18],[1,6900,'生活用品',17],[0,3200,'晚餐',17],[6,240000,'生活费',1],[0,52800,'日常餐饮',12],[1,24700,'日用采购',11],[2,15600,'交通充值',8],[3,13200,'课程教材',6],[4,8800,'电影',4],[5,6000,'其他消费',2]],view=[0,2,1],sel=0,num='',note='',account=0,detail=0,hide=false,saved=60000,tip='',period=0
+let money=x=>hide?'••••':(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=f=>bills.reduce((s,b)=>s+(f(b)?b[1]:0),0)
+function theme(){document.body.classList.toggle('dark')}
+function go(k,v){view[k]=v;draw();document.querySelectorAll('section')[k].scrollTop=0}
+function openAmount(k){
+ const host=document.querySelectorAll('article')[k]
+ const shade=document.createElement('div')
+ shade.className='shade'
+ shade.innerHTML='<div class="sheet" role="dialog" aria-label="输入金额"><div class="row"><h3>'+cats[sel]+' · 金额</h3><button class="round" aria-label="收起">×</button></div><output aria-live="polite"></output><small role="status"></small><div class="grid pad">'+['1','2','3','⌫','4','5','6','清空','7','8','9','完成','.','0','00'].map(x=>'<button>'+x+'</button>').join('')+'</div></div>'
+ host.append(shade)
+ host.querySelector('section').inert=host.querySelector('nav').inert=true
+ function close(){draw();host.querySelector('.amount').focus({preventScroll:true})}
+ function update(msg=''){shade.querySelector('output').textContent='¥ '+(num||'0.00');shade.querySelector('small').textContent=msg||'最多输入 6 位整数和 2 位小数'}
+ function press(x){
+  if(x=='完成'||x=='×')return close()
+  if(x=='清空')num=''
+  else if(x=='⌫')num=num.slice(0,-1)
+  else {
+   let next=(num+x).replace(/^0+(?=[0-9])/,'').replace(/^\./,'0.')
+   if(!/^\d{0,6}(\.\d{0,2})?$/.test(next))return update('请检查小数点或金额位数')
+   num=next
+  }
+  tip='';update()
+ }
+ shade.onclick=e=>{if(e.target===shade)close();else if(e.target.matches('button'))press(e.target.textContent)}
+ shade.onkeydown=e=>{
+  if(e.key=='Tab'){const keys=shade.querySelectorAll('button');if(e.shiftKey&&e.target===keys[0]||!e.shiftKey&&e.target===keys[keys.length-1]){e.preventDefault();keys[e.shiftKey?keys.length-1:0].focus()}return}
+  let key={Escape:'×',Backspace:'⌫',Enter:'完成'}[e.key]||e.key
+  if(/^[0-9.⌫×]$/.test(key)||key=='完成'){e.preventDefault();press(key)}
+ }
+ update();shade.querySelector('button').focus({preventScroll:true})
+}
+function save(k){
+ let a=Math.round(Number(num)*100)
+ if(!a){openAmount(k);document.querySelectorAll('article')[k].querySelector('[role=status]').textContent='请输入大于零的金额';return}
+ bills.unshift([sel,a,note||cats[sel],18,account]);num=note=tip='';detail=0;go(k,0)
+}
+function draw(){let cost=sum(b=>b[0]<6),inc=sum(b=>b[0]>=6),budget=200000
+document.querySelectorAll('article').forEach((el,k)=>{
+let v=view[k],jump=n=>'go('+k+','+n+')',btn=(s,act,c='')=>`<button class="${c}" onclick="${act}">${s}</button>`,round=(n,act,label)=>`<button class=round aria-label="${label}" onclick="${act}">${ic(n)}</button>`,row=(a,b)=>'<div class=row>'+a+b+'</div>',card=s=>'<div class=card>'+s+'</div>',track=p=>'<div class=track><div style="width:'+Math.min(100,p)+'%"></div></div>',line=(n,a,b,act,end=ic(14),col='var(--warm)')=>btn('<i style="background:'+col+'">'+ic(n)+'</i><span><b>'+a+'</b><small>'+b+'</small></span>'+end,act,'row list'),list=bills.map(([c,a,s,d,w],j)=>[d,line(icons[c],s.replaceAll('&','&amp;').replaceAll('<','&lt;'),'12月'+d+'日 · '+acc[w||0],'detail='+j+';'+jump(5),'<strong class="'+(c>=6?'plus':'')+'">'+(c>=6?'+':'−')+money(a)+'</strong>',colors[c]||'#9adfd0')]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]).join(''),tabs=(labels,index,act)=>'<div class=tabs>'+labels.map((s,j)=>btn(s,act(j),index==j?'on':'')).join('')+'</div>',budgetCard=card(row('<h3>本月预算</h3>',btn('已用 '+(cost/budget*100).toFixed(1)+'% ›',jump(v==3?1:3)))+track(cost/budget*100)+row('剩余 ¥'+money(budget-cost),'<span class=sub>共 ¥'+money(budget)+'</span>'))
+let s=row(v>4?round(13,jump([0,1,4,0,3][v-5]),'返回')+'<h3>'+pages[v]+'</h3>':'<h2>'+(v?['','收支统计','记一笔','我的计划','我的'][v]:'轻悦生活账')+'</h2>',v>4?'<i></i>':v==0?round(5,jump(8),'日历'):round(12,'theme()','切换主题'))
+if(v==0)s+='<div class=hero>'+art+'<b>12 月支出</b>　'+btn(ic(11)+'<span class=sub> 隐私</span>','hide=!hide;draw()')+'<h1>¥ '+money(cost)+'</h1>'+row('<div class=half><small>本月收入</small><b>'+money(inc)+'</b></div>','<div class=half><small>本月结余</small><b>'+money(inc-cost)+'</b></div>')+'</div>'+budgetCard+card(row('<h3>近期账单</h3>',btn('12 月 ›',jump(8)))+list)
+if(v==1||v==6){let start=v==6||!period?1:12,total=sum(b=>b[0]<6&&b[3]>=start),vals=colors.map((_,j)=>sum(b=>b[0]==j&&b[3]>=start)),p=0,grad=vals.map((a,j)=>{let q=p;p+=100*a/total;return colors[j]+' '+q+'% '+p+'%'}).join(','),bars=Array.from({length:start==1?18:7},(_,j)=>sum(b=>b[3]==start+j&&b[0]<6))
+s+=(v==1?tabs(['本月','近 7 天'],period,j=>'period='+j+';draw()'):'')+card('<small>12 月 '+start+' 日 — 18 日 · 总支出</small><h1>¥ '+money(total)+'</h1><div class=bars>'+bars.map((a,j)=>'<div title="'+(start+j)+' 日 ¥'+money(a)+'" style="height:'+Math.max(2,a/Math.max(...bars)*95)+'%"></div>').join('')+'</div>'+row('<small>12/'+start+'</small>','<small>12/18</small>'))+card('<h3>消费构成</h3><br>'+row('<div class=ring style="background:conic-gradient('+grad+')"><b>'+cats[vals.indexOf(Math.max(...vals))]+'<small>占比最高</small></b></div>','<div style="flex:1;margin-left:10px">'+vals.map((a,j)=>row('<span><b style="color:'+colors[j]+'">●</b> '+cats[j]+'</span>',(a/total*100).toFixed(1)+'%')).join('')+'</div>'))+card(v==1?line(3,'月度报告','查看预算和消费反思',jump(6)):'<h3>本月回顾</h3><p>预算余额 ¥'+money(budget-cost)+'。回看占比最高的消费，哪一笔最值得？</p>')}
+if(v==2)s+=tabs(['支出','收入'],+(sel>=6),j=>'sel='+(j*6)+';draw()')+card(btn('<span><small>金额（元）</small><b>¥ '+(num||'0.00')+'</b></span><span class=sub>'+(num?'修改':'点击输入')+' ›</span>','openAmount('+k+')','amount')+'<input maxlength=24 aria-label="备注" placeholder="添加备注…" oninput="note=this.value">')+'<div class=grid>'+cats.map((c,j)=>(j>=6)==(sel>=6)?btn('<i>'+ic(icons[j])+'</i>'+c,'sel='+j+';draw()',sel==j?'on':''):'').join('')+'</div>'+row(btn(ic(9)+' '+acc[account]+' ›','account=(account+1)%4;draw()'),tip||'12 月 18 日')+'<br>'+btn('保存账单','save('+k+')','cta')
+if(v==3||v==9)s+=(v==3?budgetCard:'')+card(line(3,'储蓄目标 · 新电脑','已存 ¥'+money(saved)+' / ¥5,000',jump(9))+track(saved/5000)+btn(saved>=500000?'已达成':v==3?'查看目标':'存入 100 元',v==3?jump(9):'saved=Math.min(500000,saved+10000);draw()','cta'))+(v==3?card(line(15,'成长徽章','初次记录 · 已解锁',jump(6))):'')
+if(v==4)s+=card(line(4,'小悦同学','演示账号 · 切换登录',jump(7))+'<small>总资产（元）</small><h1>'+money(300000+inc-cost)+'</h1>可用 '+money(300000+inc-cost-saved)+' · 储蓄 '+money(saved))+card(line(12,'切换主题','浅色 / 深色','theme()')+line(11,'金额隐私','显示或隐藏金额','hide=!hide;draw()')+line(3,'储蓄目标','管理我的计划',jump(9)))
+if(v==5){let [c,a,n,d,w]=bills[detail];s+=card('<h3>'+cats[c]+'</h3><h1>¥ '+money(a)+'</h1>'+acc[w||0]+' · 12月'+d+'日')+(c<6?card('<h3>这笔消费值得吗？</h3>'+tabs(['值得','一般','后悔'],bills[detail][5],j=>'bills[detail][5]='+j+';draw()')+btn('完成',jump(0),'cta')):'')}
+if(v==7)s+=card('<h2>欢迎回来</h2><p>原型仅提供本地体验，请勿输入真实凭据。</p><br>'+btn('进入演示账号',jump(0),'cta'))
+if(v==8)s+=card('<h3>2026 年 12 月</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:9px 0;margin-top:16px">'+['一','二','三','四','五','六','日','',...Array.from({length:31},(_,j)=>j+1)].map(d=>'<span style="border-radius:8px;'+(bills.some(b=>b[3]===d)?'background:#ffda52;color:#222':'')+'">'+d+'</span>').join('')+'</div><small>黄色日期有账单</small>')+card(list)
+let y=el.firstChild?.scrollTop||0;el.innerHTML='<section>'+s+'</section><nav>'+pages.slice(0,5).map((a,j)=>btn((j==2?'<i>'+ic(j)+'</i>':ic(j))+a,jump(j),v==j?'on':'')).join('')+'</nav>';el.firstChild.scrollTop=y;if(v==2)el.querySelector('input').value=note
+})}draw()
+</script></html>
+

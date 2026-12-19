@@ -1,0 +1,44 @@
+# 轻悦生活账 · LiteFinance
+
+## 快速体验
+
+在项目根目录用 PowerShell 运行以下命令。已安装依赖时可跳过 ci。根目录的旧 Vue 模板只作备份，请使用 client 工程。
+
+```powershell
+npm.cmd --prefix client ci
+npm.cmd --prefix server ci
+npm.cmd --prefix client run dev:h5
+```
+
+打开终端输出的本地地址。演示账本按当前日期生成 4 个月 220 笔账单，存储在本机。我的 → 重置演示数据。登录后独立记账，演示数据不会上传。
+
+## MySQL 和 API
+
+本地 MySQL 8，127.0.0.1:3306，账号 litefinance_user，数据库 litefinance 和 litefinance_test。首次运行配置脚本会隐藏密码输入，创建 server/.env 并检查两个库。Base64 只是为保留密码中的特殊字符，仍须将文件视为明文凭据。若已有文件，直接编辑，不会覆盖。若出现 PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED，向本机数据库管理员取得该实例的 public_key.pem，配置 DB_PUBLIC_KEY 为可信公钥路径。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\server\configure.ps1
+npm.cmd --prefix server start
+```
+
+启动服务创建 database/schema.sql 中的表，不覆盖现有数据。健康检查 http://127.0.0.1:3000/health 。开发服务器代理 /api，生产 H5 需自行配置反向代理。当前服务只监听本机。
+
+## 微信与构建
+
+```powershell
+npm.cmd --prefix client run build:h5
+npm.cmd --prefix client run build:mp
+```
+
+微信开发者工具导入 client/dist/build/mp-weixin，用本人的小程序 AppID。仅本机模拟器开发时使用本地接口。真实设备需可达的 HTTPS 服务和域名配置，修改 client/src/store.js 的非 H5 基址重新打包。服务端 server/.env 填写 WX_APP_ID 和 WX_APP_SECRET 后重启。微信首次登录需在两分钟内绑定或注册。禁止将密钥放到前端。
+
+## 回归
+
+```powershell
+npm.cmd --prefix server test
+$env:RUN_MYSQL='1'
+npm.cmd --prefix server test
+Remove-Item Env:RUN_MYSQL
+```
+
+默认跳过真实 MySQL 用例，显式开启后只对 litefinance_test 建表并写入随机测试用户。另见 [阶段记录](docs/testing/第四阶段.md) 和 [设计资料](docs/architecture/系统设计.md)。
