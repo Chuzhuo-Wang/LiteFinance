@@ -62,7 +62,9 @@
       {{ id ? '保存修改' : '保存账单' }}
     </button>
     <button v-if="!id" @tap="save(true)">保存并继续</button>
-    <view v-if="open" class="mask" @tap.self="open = false">
+    <view v-if="open" class="mask">
+      <!-- 微信端不依赖 .self，只有键盘外的独立区域响应关闭。 -->
+      <view class="amount-backdrop" @tap="open = false"></view>
       <view class="sheet">
         <view class="row">
           <text>{{ category }} · 金额</text>
@@ -252,7 +254,12 @@ async function save(again) {
   grid-row: span 2;
 }
 .sheet {
+  position: relative;
   animation: rise 0.18s ease-out;
+}
+.amount-backdrop {
+  position: absolute;
+  inset: 0;
 }
 @keyframes rise {
   from {
