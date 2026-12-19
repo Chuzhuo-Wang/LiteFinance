@@ -19,3 +19,6 @@ database/backups/
 *.sql.gz
 Thumbs.db
 .DS_Store
+
+docs/delivery/review/
+LiteFinance-course.zip

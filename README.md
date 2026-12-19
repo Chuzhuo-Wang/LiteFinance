@@ -42,3 +42,11 @@ Remove-Item Env:RUN_MYSQL
 ```
 
 默认跳过真实 MySQL 用例，显式开启后只对 litefinance_test 建表并写入随机测试用户。另见 [阶段记录](docs/testing/第四阶段.md) 和 [设计资料](docs/architecture/系统设计.md)。
+## 第五阶段交付索引
+
+- D01–D05 前端 client、后端 server、建表 database/schema.sql、演示数据 client/src/store.js 中的 sample、本运行指南。
+- D06–D10 [需求](docs/requirements/轻悦生活账-需求规格说明书.md)、[架构](docs/architecture/系统设计.md)、[ER 图与数据库设计](docs/architecture/数据库设计.md)、[实际 API](docs/api/运行版接口.md)、[UI 规范](docs/design/界面规范.md)。
+- D11 [验收报告](docs/testing/第五阶段验收.md)。
+- D12–D17 [说明书、H5 与微信模拟器截图、答辩 PPT、演讲稿、问答和代码讲解](docs/delivery/)。
+
+微信项目 AppID 已配置，微信开发者工具已验证五个页面。模拟器连接电脑上的服务，手机端需设置 $env:VITE_API_BASE 为部署的 HTTPS 地址（含 /api/v1）后重新构建。服务端微信密钥只在本机配置，不提交仓库。

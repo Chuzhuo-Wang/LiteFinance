@@ -1,14 +1,14 @@
 <script setup>
-import { onLaunch } from '@dcloudio/uni-app'
-import { useBook } from './store'
+import { onLaunch } from '@dcloudio/uni-app';
+import { useBook } from './store';
 onLaunch(() => {
-  const b = useBook()
-  b.init()
+  const b = useBook();
+  b.init();
   uni.onNetworkStatusChange((r) => {
-    if (r.isConnected) b.refresh()
-    else uni.showToast({ title: '离线浏览，保留草稿', icon: 'none' })
-  })
-})
+    if (r.isConnected) b.refresh();
+    else uni.showToast({ title: '离线浏览，保留草稿', icon: 'none' });
+  });
+});
 </script>
 <style lang="scss">
 page {
